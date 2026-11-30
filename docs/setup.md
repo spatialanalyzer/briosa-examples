@@ -3,7 +3,7 @@
 ## Open an empty job
 
 Use Windows x64 with **SpatialAnalyzer 2026.1.0529.7** and its SDK installed and
-licensed. Install the matching Briosa server using the
+licensed. Install **Briosa Server 0.11.0** using the
 [Briosa Installer](https://briosa.dev/docs/releases).
 
 Open SA with an empty job. The example creates its own collection and two points
@@ -33,8 +33,8 @@ The .NET, TypeScript, and Python examples start their own Briosa server, connect
 to the already-open SA application, and clean up when finished. Stop any SDK
 session you started in Control Center before running one of these examples.
 
-Server 0.10.2 verifies the activated SDK version, but the connected SA application
-still needs operator-provided version evidence. After checking the running SA
+Server 0.11.0 verifies the activated SDK version and requires operator-provided
+version evidence for the connected SA application. After checking the running SA
 version and SDK communication ownership, set these **in the PowerShell terminal
 where you will run the example**:
 
