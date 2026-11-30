@@ -1,8 +1,8 @@
 {
-  "version": "0.10.2",
+  "version": "0.11.0",
   "sa_target": "2026.1.0529.7",
-  "source_revision": "5ca27a84ed7f80e7dd12cc0e6c0238e71090421e",
-  "file_name": "briosa-protocol-0.10.2-sa-2026.1.0529.7.zip",
-  "sha256": "b60f553ef4b94e6e7625abbc7b971c725269664898f272e92dc5e172cb98851f",
-  "url": "https://github.com/spatialanalyzer/briosa/releases/download/v0.10.2/briosa-protocol-0.10.2-sa-2026.1.0529.7.zip"
+  "source_revision": "e0f64975ed676c9ed9bc5942fd04fc65103b8a73",
+  "file_name": "briosa-protocol-0.11.0-sa-2026.1.0529.7.zip",
+  "sha256": "05e9709fc901d645ccd1cb52984a0ba424f1f20a47f63efaec472583fc9c8634",
+  "url": "https://github.com/spatialanalyzer/briosa/releases/download/v0.11.0/briosa-protocol-0.11.0-sa-2026.1.0529.7.zip"
 }
