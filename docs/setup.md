@@ -34,10 +34,12 @@ to the already-open SA application, and clean up when finished. Stop any SDK
 session you started in Control Center before running one of these examples.
 
 Server 0.12.0 reads both the activated SDK version and the connected SA version
-when it connects, so you set nothing before running an example. If the SA
-instance that owns SDK communication is a different release, the server refuses
-to connect, even when a saved version says they match. Make sure SA
-2026.1.0529.7 is the first SA instance you open, then run the example again.
+when it connects, so you set nothing before running an example. If Server
+0.12.0 reads a recognized version other than 2026.1.0529.7, Connect fails even
+if a saved value names the target. Make sure SA 2026.1.0529.7 is the first SA
+instance you open, then run the example again. If the version text is
+unrecognized, verify which SA instance owns SDK communication before setting
+or reusing a saved value.
 
 The client discovers the matching installed server; no server-path environment
 variable is needed. Applications for other SA releases use that target's package

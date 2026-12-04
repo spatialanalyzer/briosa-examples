@@ -19,7 +19,8 @@ builds the actual examples. The test harness makes temporary source copies
 with only the server selection/endpoint changed to its isolated test server.
 It then runs those programs through collection and point construction, successful
 reads, different units, a partial success (MP code 4), failed or incomplete calls,
-a test server that reports another SA target or contract, and disconnected
+a test server that reports a different SA target or incompatible server
+metadata, and disconnected
 startup. The test server begins without points, so the programs must construct
 them before they can read them.
 
@@ -82,7 +83,7 @@ The clients read the profile and the list at startup.
 For each operation failure, the test server sends the gRPC status and typed
 `OperationError` that Server 0.10.0 sends on the same path. The values are copied
 from its [outcome mapper](https://github.com/spatialanalyzer/briosa/blob/v0.10.0/targets/2026.1.0529.7/src/Briosa.Server/Services/Outcomes/GrpcOperationOutcomeMapper.cs)
-and the [outcome contract](https://github.com/spatialanalyzer/briosa/blob/v0.10.0/docs/architecture/execution-outcomes-and-recovery.md),
+and the [execution outcomes guide](https://github.com/spatialanalyzer/briosa/blob/v0.10.0/docs/architecture/execution-outcomes-and-recovery.md),
 with each operation's reviewed replay safety and output fields.
 
 The test server reports version 0.10.0 and a synthetic source revision. The
@@ -98,8 +99,8 @@ worker exit that the test server simulates keep `mp-command-failed` and
 [Server 0.10.1](https://github.com/spatialanalyzer/briosa/blob/v0.10.1/targets/2026.1.0529.7/src/Briosa.Server/Services/Outcomes/GrpcOperationOutcomeMapper.cs)
 and [Server 0.12.0](https://github.com/spatialanalyzer/briosa/blob/v0.12.0/targets/2026.1.0529.7/src/Briosa.Server/Services/Outcomes/GrpcOperationOutcomeMapper.cs).
 
-No case simulates either failure, and the tutorials send no
-`briosa-caller-restriction` header. The test server leaves the newer message fields on
+No case simulates a policy denial or a request-validation failure. The
+tutorials send no `briosa-caller-restriction` header. The test server leaves the newer message fields on
 `GetServerInfoResponse`, `OperationCapability` (including `mp_step`) and
 `OperationError` unset. It also omits the configured SA interaction mode, which
 decodes as `UNSPECIFIED`.
