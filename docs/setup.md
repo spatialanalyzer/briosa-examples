@@ -48,10 +48,10 @@ for explicit per-application choices.
 
 ### Saved SA version (fallback and older servers)
 
-A saved connected SA version is needed only if Server 0.13.0 cannot recognize
-the version text SA returns (server log event 1204,
-`ConnectedSaVersionUnrecognized`), or if the client runs Server 0.10.x or
-0.11.x, which always need it. In either case, check the running SA version and
+On Server 0.12.0 or 0.13.0, a saved connected SA version is needed only when
+the server cannot recognize the version text SA returns (server log event 1204,
+`ConnectedSaVersionUnrecognized`). Servers 0.10.x and 0.11.x always need a
+saved connected SA version. In either case, check the running SA version and
 which instance owns SDK communication, then set these **in the PowerShell
 terminal where you will run the example**:
 
@@ -75,9 +75,10 @@ the language clients.
 
 For the raw gRPC example, use **Briosa Control Center** from the matching
 installation. Select **Start server**, **Start SDK**, and **Connect**, and wait
-for **Ready for commands**. With Server 0.13.0, leave **Connection setup**
-empty. Save the connected SA version there, with the server stopped, only in the
-fallback case above or when you use Server 0.10.x or 0.11.x.
+for **Ready for commands**. With Server 0.12.0 or 0.13.0, you do not need to
+save the connected SA version in **Connection setup**. Save it there, with the
+server stopped, only in the fallback case above or when you use Server 0.10.x
+or 0.11.x.
 
 Copy the endpoint shown by Control Center into `GrpcChannel.ForAddress(...)`
 in [Program.cs](../point-inspection/grpc/Program.cs). Keep the endpoint local.
