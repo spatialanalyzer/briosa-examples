@@ -247,6 +247,12 @@ The three C# builds and the TypeScript build completed without warnings or
 errors. As in the 0.11.0 run, it used a hash-verified local copy of the release
 archive, cached NuGet and npm packages, and a local Python wheelhouse.
 
+On 2026-12-08 (UTC), an offline local run of `eng/Test.ps1` with the Server
+0.13.0 release archive passed the import self-checks and all 51 scenarios.
+The three C# builds and the TypeScript build completed without warnings or
+errors. As in the 0.12.0 run, it used a hash-verified local copy of the release
+archive, cached NuGet and npm packages, and a local Python wheelhouse.
+
 Earlier runs against source builds of the client pull requests and against the
 frozen protocol checkpoint `0.10.0-dev.1`
 ([briosa#363](https://github.com/spatialanalyzer/briosa/pull/363)) are recorded
