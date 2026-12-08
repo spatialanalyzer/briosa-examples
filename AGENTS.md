@@ -17,6 +17,11 @@ especially its client-library behavioral contract.
 - Check raw protocol result presence and MP success before printing returned values.
 - Keep test servers and harness configuration under tests/ and eng/, out of tutorial code.
 - Run eng/Test.ps1 for changes affecting examples or their runtime behavior.
+- Follow Briosa's canonical
+  [software verification strategy](https://github.com/spatialanalyzer/briosa/blob/main/docs/architecture/verification-strategy.md):
+  example-only or documentation-only PRs merge on portable CI (`eng/Test.ps1`)
+  without licensed SpatialAnalyzer runs, while changes to runtime behavior follow
+  the 3-line acceptance expectation and fresh-context post-test verification audit.
 - Ordinary CI must not require SA, a license, hardware, vendor documentation, or proprietary binaries.
 - Before controlling SA or running licensed integration, obtain explicit permission for the current task.
 - Record portable evidence and licensed-SA observations separately; unexecuted validation is not passing.
