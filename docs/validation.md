@@ -42,21 +42,21 @@ This evidence covers the tutorial rewrite in issue #7; the earlier workbench's
 report and bootstrap checks are retained in Git history rather than presented
 as checks of these simpler programs.
 
-## Server 0.12.0 and supported clients
+## Server 0.13.0 and supported clients
 
 These tutorials use the `0.5.0` .NET, Python, and JavaScript clients for
-SA 2026.1.0529.7 and the Server `0.12.0` protocol. The direct gRPC example
+SA 2026.1.0529.7 and the Server `0.13.0` protocol. The direct gRPC example
 checks the server's target, compatibility and readiness before any MP call. The
 language clients select a compatible installation and verify the running server.
 
-Server 0.12.0 works with the published 0.5.0 and 0.5.1 clients for .NET,
+Server 0.13.0 works with the published 0.5.0 and 0.5.1 clients for .NET,
 JavaScript/TypeScript and Python, and with JavaScript/TypeScript client 0.5.2,
-for the matching SA target. See the [Server 0.12.0 release notes](https://github.com/spatialanalyzer/briosa/releases/tag/v0.12.0).
+for the matching SA target. See the [Server 0.13.0 release notes](https://github.com/spatialanalyzer/briosa/releases/tag/v0.13.0).
 
-Server 0.12.0 reads the connected SA version itself when it connects, so the
-[setup](setup.md) no longer asks for a saved version. The test server reports
-the activated SDK and the connected SA as exact matches read at run time
-(`RuntimeVerification`), as Server 0.12.0 does on a matching station, and the
+Servers 0.12.0 and 0.13.0 read the connected SA version themselves when they
+connect, so the [setup](setup.md) does not ask for a saved version. The test
+server reports the activated SDK and the connected SA as exact matches read at
+run time (`RuntimeVerification`), as Server 0.13.0 does on a matching station, and the
 harness sets no saved version. No case simulates a version mismatch or the
 saved-version fallback.
 
@@ -88,16 +88,16 @@ with each operation's reviewed replay safety and output fields.
 
 The test server reports version 0.10.0 and a synthetic source revision. The
 mismatch cases also alter the reported SA target or compatibility metadata.
-Servers 0.10.1, 0.10.2, 0.11.0 and 0.12.0 send the same error shapes as 0.10.0
-on these paths. Server 0.10.1 added detail for policy-denied failures, and Server
-0.10.2 added request-validation detail for validation failures. Servers 0.11.0
-and 0.12.0 use the same mapper as 0.10.2. Server 0.12.0 reports different
-diagnostic codes on some worker and SDK fault paths (typed SDK faults and
+Servers 0.10.1, 0.10.2, 0.11.0, 0.12.0 and 0.13.0 send the same error shapes as
+0.10.0 on these paths. Server 0.10.1 added detail for policy-denied failures, and Server
+0.10.2 added request-validation detail for validation failures. Servers 0.11.0,
+0.12.0 and 0.13.0 use the same mapper as 0.10.2. Servers 0.12.0 and 0.13.0 report
+different diagnostic codes on some worker and SDK fault paths (typed SDK faults and
 inconsistent worker replies), which no case simulates. The MP failure and the
 worker exit that the test server simulates keep `mp-command-failed` and
 `worker-exited-during-execution`. See the outcome mappers for
 [Server 0.10.1](https://github.com/spatialanalyzer/briosa/blob/v0.10.1/targets/2026.1.0529.7/src/Briosa.Server/Services/Outcomes/GrpcOperationOutcomeMapper.cs)
-and [Server 0.12.0](https://github.com/spatialanalyzer/briosa/blob/v0.12.0/targets/2026.1.0529.7/src/Briosa.Server/Services/Outcomes/GrpcOperationOutcomeMapper.cs).
+and [Server 0.13.0](https://github.com/spatialanalyzer/briosa/blob/v0.13.0/targets/2026.1.0529.7/src/Briosa.Server/Services/Outcomes/GrpcOperationOutcomeMapper.cs).
 
 No case simulates a policy denial or a request-validation failure. The
 tutorials send no `briosa-caller-restriction` header. The test server leaves the newer message fields on
@@ -160,7 +160,7 @@ repeating it.
 Everything the tutorials consume is a published release file. The language
 tutorials pin the 0.5.0 packages: NuGet `Briosa.2026.1.0529.7`, npm
 `@spatialanalyzer/briosa-2026.1.0529.7` (installed as `briosa`), and PyPI
-`briosa-2026-1-0529-7`. `protocol/protocol.lock.json` pins the Server 0.12.0
+`briosa-2026-1-0529-7`. `protocol/protocol.lock.json` pins the Server 0.13.0
 protocol archive. `eng/Import-Protocol.ps1` first refuses an `artifacts/` that is
 a link. Then, unless `artifacts/` already holds the archive, it downloads it from
 the GitHub release. Before building, the script checks the archive's SHA-256,
@@ -184,7 +184,7 @@ clearing either folder and the archive is still there.
 
 | Input | Built from | Download |
 | --- | --- | --- |
-| Protocol archive 0.12.0 | briosa `4e443becb0a5db2d510d198d5b6a902e76a6699a` (tag `v0.12.0`) | [GitHub release](https://github.com/spatialanalyzer/briosa/releases/download/v0.12.0/briosa-protocol-0.12.0-sa-2026.1.0529.7.zip) |
+| Protocol archive 0.13.0 | briosa `68c989637d67d1380ccfd9dfb9f2f20db96216d6` (tag `v0.13.0`) | [GitHub release](https://github.com/spatialanalyzer/briosa/releases/download/v0.13.0/briosa-protocol-0.13.0-sa-2026.1.0529.7.zip) |
 | .NET client 0.5.0 | briosa-dotnet `bc72244454c436441cabbaad1ae4e8ca519a5a9e` | [NuGet](https://api.nuget.org/v3-flatcontainer/briosa.2026.1.0529.7/0.5.0/briosa.2026.1.0529.7.0.5.0.nupkg) |
 | JavaScript client 0.5.0 | briosa-js `b94fce3f6e95b3e15f99f9d65f1710cc8c8d3119` | [npm](https://registry.npmjs.org/@spatialanalyzer/briosa-2026.1.0529.7/-/briosa-2026.1.0529.7-0.5.0.tgz) |
 | Python client 0.5.0 | briosa-py `cae6e535ebfd89fd6c4ba280c741ec5f7fd04a0d` | [PyPI](https://files.pythonhosted.org/packages/07/97/fbe56e4590c2af58291c8732cd3c4aca07de278a08c3726b75dc0b0f975e/briosa_2026_1_0529_7-0.5.0-py3-none-any.whl) |
@@ -192,7 +192,7 @@ clearing either folder and the archive is still there.
 The SHA-256 values of those files:
 
 ```text
-856644a56c573f8f37a12600cbd18d7faa58ed420a0683f279202eefbed94452  briosa-protocol-0.12.0-sa-2026.1.0529.7.zip
+8c4e05d586b1f9a62f2746e7f29da1d0dd8f278cbcaf8898fff6b9c54be4a359  briosa-protocol-0.13.0-sa-2026.1.0529.7.zip
 adc0de5a274034d7bf393502095ed620a49e0e1a467b1263a86d192f47a38d29  briosa.2026.1.0529.7.0.5.0.nupkg
 7d0583ed9b6ec489d3f93af74df877a01856138913952e7e0ca098a3344105cd  briosa-2026.1.0529.7-0.5.0.tgz
 f2ecb2aaaf4d0b5de24910986f9d778453c982f5a82ae2031213b0d62edc6064  briosa_2026_1_0529_7-0.5.0-py3-none-any.whl
@@ -245,6 +245,12 @@ On 2026-12-04 (UTC), an offline local run of `eng/Test.ps1` with the Server
 0.12.0 release archive passed the import self-checks and all 51 scenarios.
 The three C# builds and the TypeScript build completed without warnings or
 errors. As in the 0.11.0 run, it used a hash-verified local copy of the release
+archive, cached NuGet and npm packages, and a local Python wheelhouse.
+
+On 2026-12-08 (UTC), an offline local run of `eng/Test.ps1` with the Server
+0.13.0 release archive passed the import self-checks and all 51 scenarios.
+The three C# builds and the TypeScript build completed without warnings or
+errors. As in the 0.12.0 run, it used a hash-verified local copy of the release
 archive, cached NuGet and npm packages, and a local Python wheelhouse.
 
 Earlier runs against source builds of the client pull requests and against the
@@ -307,7 +313,14 @@ checks only `major`. Server 0.12.0 works with raw gRPC bindings generated for
 Server 0.10.2 or 0.11.0. The raw gRPC example and the test server build against
 0.12.0 without a source change.
 
-Briosa's [shared client library behavior](https://github.com/spatialanalyzer/briosa/blob/v0.12.0/docs/architecture/client-library-behavioral-contract.md)
+All 31 manifest-listed files in the 0.13.0 archive match the 0.12.0 archive
+byte for byte, including the protobuf sources, the descriptor set and
+`compatibility/contract.json`. Only `manifest.json` and `files.sha256` differ.
+Server 0.13.0 works with raw gRPC bindings generated for Server 0.10.2, 0.11.0
+or 0.12.0. The raw gRPC example and the test server build against 0.13.0
+without a source change.
+
+Briosa's [shared client library behavior](https://github.com/spatialanalyzer/briosa/blob/v0.13.0/docs/architecture/client-library-behavioral-contract.md)
 defines overload and lifecycle behavior. Tutorial calls remain sequential and
 stop on failure; they do not automatically retry an uncertain write.
 
@@ -315,7 +328,7 @@ stop on failure; they do not automatically retry an uncertain write.
 
 Live results are recorded separately from portable checks in the
 [September 19 licensed validation record](evidence/licensed-2026-09-19.md).
-That record covers Server 0.7.0 and the 0.2.0 clients. The Server 0.12.0
+That record covers Server 0.7.0 and the 0.2.0 clients. The Server 0.13.0
 re-pin was verified with the portable test server. No example ran against
 a licensed SpatialAnalyzer installation for this re-pin, so the setup without a
 saved SA version has not been tried with these examples.
